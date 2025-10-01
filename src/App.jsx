@@ -2,8 +2,10 @@ import { useState } from "react";
 import About from './About';
 import Home from './Home';
 import Create from './Create';
+import BlogDetails from "./BlogDetails";
 import { Routes, Route, Link, NavLink } from 'react-router-dom';
 import './App.css';
+
 
 function App() {
 
@@ -31,6 +33,14 @@ function App() {
         </NavLink>
         {" | "}
         <NavLink 
+          to="/blogdetails" 
+          end
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          Blog Details
+        </NavLink>
+        {" | "}
+        <NavLink 
           to="/about" 
           className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
         >
@@ -39,9 +49,10 @@ function App() {
       </nav>
 
       <Routes>
-        <Route path="/" element={<Home blogs={blogs} />} />
+        <Route path="/" element={<Home />} />
         <Route path="/create" element={<Create setBlogs={setBlogs}/>} />
         <Route path="/about" element={<About />} />
+        <Route path="/blogdetails" element={<BlogDetails blogs={blogs}/>} /> 
       </Routes>
     </div>
   );
